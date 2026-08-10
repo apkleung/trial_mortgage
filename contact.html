@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact HomeLoan Calc — questions, feedback, or ideas for the mortgage calculator.">
+  <title>Contact — HomeLoan Calc</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="container" style="padding-top:40px;padding-bottom:20px;">
+
+    <div class="calc-layout" style="grid-template-columns:1fr 1.2fr;">
+      <!-- INFO -->
+      <section class="calc-panel">
+        <h1 style="font-size:28px;margin-bottom:8px;">Contact Us</h1>
+        <p style="color:var(--muted);margin-bottom:26px;">Have a question about the calculator or how mortgages work? Send us a message and we'll get back to you.</p>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="icon" style="margin:0;">📧</div>
+            <div>
+              <div style="font-weight:600;">Email</div>
+              <div style="color:var(--muted);font-size:14px;">hello@homeloadcalc.example</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div class="icon" style="margin:0;">📍</div>
+            <div>
+              <div style="font-weight:600;">Headquarters</div>
+              <div style="color:var(--muted);font-size:14px;">123 Finance Street<br>Suite 400, Your City, USA</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="disclosure" style="margin-top:18px;">This is a demo contact form — no data is actually sent anywhere.</p>
+      </section>
+
+      <!-- FORM -->
+      <section class="calc-panel">
+        <div class="card">
+          <div class="form-success" id="formSuccess">✅ Thanks! Your message has been received. We'll reply soon.</div>
+
+          <form id="contactForm" onsubmit="return submitContact(event)">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" placeholder="Your name" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field">
+              <label for="topic">Topic</label>
+              <select id="topic" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit;color:var(--ink);background:var(--white);">
+                <option>General question</option>
+                <option>Calculator feedback</option>
+                <option>Bug report</option>
+                <option>Something else</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="How can we help?" required></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width:100%;">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Full mortgage calculator with amortization schedule, monthly payment breakdown, and total interest paid.">
+  <title>Mortgage Calculator — HomeLoan Calc</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="container" style="padding-top:36px;padding-bottom:20px;">
+
+    <div class="calc-layout">
+      <!-- INPUTS -->
+      <section class="calc-panel">
+        <h1>Mortgage Calculator</h1>
+        <p>Enter your loan details to see your monthly payment and full amortization schedule.</p>
+
+        <div class="card" style="padding:24px;">
+          <div class="field">
+            <label for="loan">Loan Amount</label>
+            <div class="input-wrap">
+              <span class="affix prefix">$</span>
+              <input type="text" id="loan" inputmode="numeric" value="300000">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="rate">Interest Rate</label>
+              <div class="input-wrap">
+                <input type="text" id="rate" inputmode="decimal" value="6.5">
+                <span class="affix suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="years">Term</label>
+              <div class="input-wrap">
+                <input type="text" id="years" inputmode="numeric" value="30">
+                <span class="affix suffix">yrs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-actions">
+            <button class="btn btn-primary" onclick="runCalculator()">Calculate</button>
+            <button class="btn btn-ghost" onclick="resetCalculator()">Reset</button>
+          </div>
+
+          <p class="disclosure">Estimates principal &amp; interest only. Excludes taxes, insurance, and other fees.</p>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="result-card hidden" id="result">
+        <div class="summary-tiles">
+          <div class="tile"><div class="k">Monthly</div><div class="v" id="tMonthly">$0</div></div>
+          <div class="tile"><div class="k">Total Paid</div><div class="v" id="tTotal">$0</div></div>
+          <div class="tile"><div class="k">Interest</div><div class="v" id="tInterest">$0</div></div>
+        </div>
+
+        <div class="result-top">
+          <div class="big-label">Estimated Monthly Payment</div>
+          <div class="monthly" id="rMonthly">$0.00</div>
+          <div class="hint">principal + interest</div>
+        </div>
+
+        <div class="chart" aria-label="Principal vs interest payment split">
+          <div class="principal" id="barPrincipal"></div>
+          <div class="interest" id="barInterest"></div>
+        </div>
+        <div class="legend">
+          <span><span class="swatch" style="background:var(--primary);"></span>Principal</span>
+          <span><span class="swatch" style="background:var(--success);"></span>Interest</span>
+        </div>
+
+        <div class="breakdown">
+          <div class="item"><span>Loan Amount</span><span id="rLoan">$0</span></div>
+          <div class="item"><span>Annual Interest Rate</span><span id="rRate">0%</span></div>
+          <div class="item"><span>Term</span><span id="rTerm">0 yrs</span></div>
+          <div class="item"><span>Total Paid</span><span id="rTotal">$0</span></div>
+          <div class="item interest"><span>Total Interest</span><span id="rInterest">$0</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- AMORTIZATION SCHEDULE -->
+    <section class="table-card hidden" id="tableCard">
+      <h2>Amortization Schedule</h2>
+      <p>Payment-by-payment breakdown of principal, interest, and remaining balance. <span id="scheduleSummary" style="color:var(--primary);"></span></p>
+      <div class="table-scroll">
+        <table class="schedule" id="scheduleTable">
+          <thead>
+            <tr>
+              <th>Payment #</th>
+              <th>Payment</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody">
+            <tr><td colspan="5" style="text-align:center;color:var(--muted);">Press Calculate to build your schedule.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Build the schedule up-front so results show immediately on load
+    window.addEventListener("DOMContentLoaded", function () {
+      if (typeof runCalculator === "function") runCalculator();
+    });
+  </script>
+</body>
+</html>

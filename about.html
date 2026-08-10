@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn how mortgages work — rates, terms, amortization, and answers to common questions.">
+  <title>About &amp; Guide — HomeLoan Calc</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="container" style="padding-top:40px;padding-bottom:20px;">
+
+    <div class="about-grid">
+      <!-- CONTENT -->
+      <article class="prose">
+        <h1 style="font-size:30px;margin-bottom:6px;">About &amp; How Mortgages Work</h1>
+        <p style="color:var(--muted);margin-bottom:24px;">A quick, plain-language guide to understanding your home loan.</p>
+
+        <h2>What is a mortgage?</h2>
+        <p>A mortgage is a loan used to buy a home. You borrow money from a lender, then pay it back over time — usually 15 or 30 years — in monthly payments that include both the original loan amount (the <strong>principal</strong>) and the cost of borrowing (the <strong>interest</strong>).</p>
+
+        <h2>Interest rate &amp; annual percentage rate (APR)</h2>
+        <p>The <strong>interest rate</strong> is the base cost of borrowing, expressed as a yearly percentage. The <strong>APR</strong> is a broader figure that also includes lender fees and other closing costs, so it gives a truer "all-in" yearly cost. Compare APRs between lenders, not just rates.</p>
+
+        <h2>Amortization explained</h2>
+        <p>Amortization is the way your monthly payment is split between principal and interest. Early payments are mostly interest; later payments are mostly principal. That's why paying extra toward principal early on can save you a lot of interest over time.</p>
+
+        <h2>15-year vs 30-year</h2>
+        <ul>
+          <li><strong>30-year:</strong> Lower monthly payment, but you pay more total interest.</li>
+          <li><strong>15-year:</strong> Higher monthly payment, but you build equity faster and pay far less interest overall.</li>
+        </ul>
+
+        <h2>Beyond principal &amp; interest</h2>
+        <p>Real mortgage payments often bundle additional costs such as <strong>property taxes</strong>, <strong>homeowners insurance</strong>, and possibly <strong>PMI</strong> (private mortgage insurance) if your down payment is under 20%. Many lenders roll these into your monthly payment — a figure often called PITI.</p>
+      </article>
+
+      <!-- STICKY SIDE CARD -->
+      <aside>
+        <div class="card sticky-card">
+          <h3 style="font-size:18px;margin-bottom:4px;">Try the calculator</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">See how customizing your rate and term changes the numbers.</p>
+          <a class="btn btn-primary" style="width:100%;text-align:center;" href="calculator.html">Open Calculator →</a>
+          <div class="mini-result">
+            <div class="big-label" style="font-size:12px;color:var(--muted);">Example: $300k @ 6.5% / 30yr</div>
+            <div style="font-size:26px;font-weight:800;color:var(--ink);">$1,896</div>
+            <div style="font-size:12px;color:var(--muted);">monthly, principal + interest</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="padding-top:48px;">
+      <div class="container" style="padding:0;">
+        <h2>Frequently Asked Questions</h2>
+        <p class="lead">Quick answers to common questions about mortgage payments.</p>
+
+        <div class="faq">
+          <details>
+            <summary>How is my monthly mortgage payment calculated?</summary>
+            <p>It's found with the standard amortization formula using your loan amount, interest rate, and term. Monthly payment = P × [(r(1+r)^n) / ((1+r)^n − 1)], where r is your monthly rate and n is the number of months.</p>
+          </details>
+          <details>
+            <summary>Does this calculator include taxes and insurance?</summary>
+            <p>No — this calculator covers principal and interest only. Property taxes, homeowners insurance, HOA fees, and mortgage insurance (PMI) are separate and vary by location.</p>
+          </details>
+          <details>
+            <summary>What's a good down payment?</summary>
+            <p>20% avoids private mortgage insurance (PMI) and lowers your loan balance, but many lenders accept as little as 3–5% for first-time buyers. A higher down payment means a smaller loan and less interest.</p>
+          </details>
+          <details>
+            <summary>Should I choose a 15-year or 30-year loan?</summary>
+            <p>It depends on cash flow. A 30-year gives lower monthly payments; a 15-year saves significant interest but requires a higher payment. Use the calculator to compare both.</p>
+          </details>
+          <details>
+            <summary>Can I make extra payments?</summary>
+            <p>Yes. Extra payments go directly to principal, which shortens your loan and reduces total interest. Check with your lender for any prepayment penalties (rare on residential mortgages).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
