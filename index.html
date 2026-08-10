@@ -1,235 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mortgage Calculator</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: linear-gradient(135deg, #eef2f7 0%, #dfe7f0 100%);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-
-  .card {
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-    width: 100%;
-    max-width: 420px;
-    padding: 32px 28px;
-  }
-
-  h1 {
-    font-size: 24px;
-    text-align: center;
-    color: #1a2b45;
-    margin-bottom: 6px;
-  }
-
-  .subtitle {
-    text-align: center;
-    color: #6b7a90;
-    font-size: 14px;
-    margin-bottom: 24px;
-  }
-
-  .field {
-    margin-bottom: 16px;
-  }
-
-  label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #34465e;
-    margin-bottom: 6px;
-  }
-
-  .input-wrap {
-    position: relative;
-  }
-
-  .input-wrap .prefix,
-  .input-wrap .suffix {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #8a97a8;
-    font-size: 15px;
-    background: #f0f3f8;
-    padding: 0 12px;
-    line-height: 44px;
-    border-radius: 10px 0 0 10px;
-  }
-
-  .input-wrap .prefix { left: 0; border-radius: 10px 0 0 10px; }
-  .input-wrap .suffix { right: 0; border-radius: 0 10px 10px 0; }
-
-  input[type="text"],
-  input[type="number"] {
-    width: 100%;
-    padding: 12px 48px;
-    font-size: 16px;
-    border: 1px solid #d5ddea;
-    border-radius: 10px;
-    background: #fbfcfe;
-    color: #1a2b45;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-
-  input:focus {
-    border-color: #2f6fed;
-    box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.15);
-  }
-
-  .row { display: flex; gap: 12px; }
-  .row .field { flex: 1; }
-
-  button {
-    width: 100%;
-    padding: 14px;
-    font-size: 16px;
-    font-weight: 600;
-    color: #fff;
-    background: #2f6fed;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    margin-top: 8px;
-    transition: background 0.2s;
-  }
-
-  button:hover { background: #245cd0; }
-
-  .result {
-    margin-top: 24px;
-    background: #f4f8ff;
-    border: 1px solid #dbe7ff;
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-  }
-
-  .result.hidden { display: none; }
-
-  .result .label { font-size: 13px; color: #5a6b84; }
-  .result .monthly {
-    font-size: 34px;
-    font-weight: 700;
-    color: #1a2b45;
-    margin: 6px 0 2px;
-  }
-
-  .breakdown {
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px dashed #c9d8f2;
-    text-align: left;
-    font-size: 14px;
-  }
-
-  .breakdown .item {
-    display: flex;
-    justify-content: space-between;
-    padding: 4px 0;
-    color: #34465e;
-  }
-
-  .breakdown .item span:last-child { font-weight: 600; color: #1a2b45; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free mortgage payment calculator — estimate your monthly payments, total cost, and interest with an amortization schedule.">
+  <title>HomeLoan Calc — Mortgage Calculator &amp; Resources</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <div class="card">
-    <h1>Mortgage Calculator</h1>
-    <p class="subtitle">Estimate your monthly payment</p>
+  <div id="site-header"></div>
 
-    <div class="field">
-      <label for="loan">Loan Amount</label>
-      <div class="input-wrap">
-        <span class="prefix">$</span>
-        <input type="text" id="loan" inputmode="numeric" value="300000">
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="field">
-        <label for="rate">Interest Rate</label>
-        <div class="input-wrap">
-          <input type="text" id="rate" inputmode="decimal" value="6.5">
-          <span class="suffix">%</span>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Free • No registration</span>
+        <h1>Know your home payment before you shop</h1>
+        <p>Estimate your monthly mortgage in seconds — then explore the full amortization schedule and see exactly where your money goes.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="calculator.html">Try the Calculator →</a>
+          <a class="btn btn-ghost" href="about.html">Learn the Basics</a>
         </div>
       </div>
-      <div class="field">
-        <label for="years">Term</label>
-        <div class="input-wrap">
-          <input type="text" id="years" inputmode="numeric" value="30">
-          <span class="suffix">yrs</span>
+    </section>
+
+    <!-- QUICK CALCULATOR -->
+    <section class="section" style="padding-top:44px;">
+      <div class="container">
+        <div class="card" style="max-width:760px;margin:0 auto;padding:30px 28px;">
+          <h2 style="text-align:left;font-size:22px;margin-bottom:18px;">Quick Estimate</h2>
+          <div class="row">
+            <div class="field">
+              <label for="mLoan">Loan Amount</label>
+              <div class="input-wrap">
+                <span class="affix prefix">$</span>
+                <input type="text" id="mLoan" inputmode="numeric" value="300000" oninput="runMini()">
+              </div>
+            </div>
+            <div class="field">
+              <label for="mRate">Rate</label>
+              <div class="input-wrap">
+                <input type="text" id="mRate" inputmode="decimal" value="6.5" oninput="runMini()">
+                <span class="affix suffix">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="mYears">Term</label>
+              <div class="input-wrap">
+                <input type="text" id="mYears" inputmode="numeric" value="30" oninput="runMini()">
+                <span class="affix suffix">yrs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-tiles" style="grid-template-columns:repeat(3,1fr);margin-top:20px;">
+            <div class="tile"><div class="k">Monthly</div><div class="v" id="mMonthly">$0</div></div>
+            <div class="tile"><div class="k">Total Paid</div><div class="v" id="mTotal">$0</div></div>
+            <div class="tile"><div class="k">Interest</div><div class="v" id="mInterest">$0</div></div>
+          </div>
+
+          <a class="btn btn-primary" style="width:100%;text-align:center;" href="calculator.html">Open Full Calculator →</a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <button onclick="calculate()">Calculate</button>
-
-    <div class="result hidden" id="result">
-      <div class="label">Estimated Monthly Payment</div>
-      <div class="monthly" id="monthlyPayment">$0</div>
-      <div class="breakdown">
-        <div class="item"><span>Loan Amount</span><span id="rLoan">$0</span></div>
-        <div class="item"><span>Annual Interest</span><span id="rRate">0%</span></div>
-        <div class="item"><span>Term</span><span id="rTerm">0 yrs</span></div>
-        <div class="item"><span>Total Paid</span><span id="rTotal">$0</span></div>
-        <div class="item"><span>Total Interest</span><span id="rInterest">$0</span></div>
+    <!-- FEATURES -->
+    <section class="section">
+      <div class="container">
+        <h2>Everything you need to plan</h2>
+        <p class="lead">From quick estimates to a full payment breakdown, we've got your back.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">💵</div>
+            <h3>Monthly Payment</h3>
+            <p>See your exact principal &amp; interest payment based on loan size, rate, and term.</p>
+            <a class="card-link" href="calculator.html">Calculate →</a>
+          </div>
+          <div class="card">
+            <div class="icon">📊</div>
+            <h3>Amortization Schedule</h3>
+            <p>View every payment year by year and watch principal vs. interest shift over time.</p>
+            <a class="card-link" href="calculator.html#schedule">View schedule →</a>
+          </div>
+          <div class="card">
+            <div class="icon">🏦</div>
+            <h3>Total Cost Breakdown</h3>
+            <p>Know the full cost of the loan, including total interest paid over the life of the mortgage.</p>
+            <a class="card-link" href="about.html">Read the guide →</a>
+          </div>
+          <div class="card">
+            <div class="icon">❓</div>
+            <h3>Helpful FAQs</h3>
+            <p>Short answers to common questions about rates, terms, and how mortgages work.</p>
+            <a class="card-link" href="about.html#faq">Browse FAQs →</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-<script>
-  function formatMoney(n) {
-    return n.toLocaleString("en-US", { style: "currency", currency: "USD",
-      minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
+    <!-- CTA -->
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="card" style="text-align:center;background:linear-gradient(135deg,#2f6fed,#245cd0);color:#fff;border:none;">
+          <h2 style="color:#fff;">Ready to see your numbers?</h2>
+          <p style="color:#dce7ff;max-width:520px;margin:10px auto 20px;">Run the full calculator with an amortization table, payment chart, and total interest breakdown.</p>
+          <a class="btn" style="background:#fff;color:#2f6fed;" href="calculator.html">Launch Calculator →</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  function calculate() {
-    var P = parseFloat(document.getElementById("loan").value) || 0;
-    var annualRate = parseFloat(document.getElementById("rate").value) || 0;
-    var years = parseFloat(document.getElementById("years").value) || 0;
+  <div id="site-footer"></div>
 
-    var monthlyRate = annualRate / 100 / 12;
-    var n = years * 12;
-
-    var monthly;
-    if (monthlyRate === 0 || n === 0) {
-      monthly = n > 0 ? P / n : 0;
-    } else {
-      monthly = P * (monthlyRate * Math.pow(1 + monthlyRate, n)) /
-                (Math.pow(1 + monthlyRate, n) - 1);
-    }
-
-    var totalPaid = monthly * n;
-    var totalInterest = totalPaid - P;
-
-    document.getElementById("monthlyPayment").textContent = formatMoney(monthly || 0);
-    document.getElementById("rLoan").textContent = formatMoney(P);
-    document.getElementById("rRate").textContent = annualRate.toFixed(2) + "%";
-    document.getElementById("rTerm").textContent = years + " yrs";
-    document.getElementById("rTotal").textContent = formatMoney(totalPaid);
-    document.getElementById("rInterest").textContent = formatMoney(Math.max(0, totalInterest));
-
-    document.getElementById("result").classList.remove("hidden");
-  }
-
-  // Calculate on page load
-  calculate();
-</script>
-
+  <script src="js/main.js"></script>
 </body>
 </html>
